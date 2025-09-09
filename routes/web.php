@@ -17,7 +17,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Auth::routes();
+// Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
@@ -31,3 +31,10 @@ Route::get('/master-items/delete/{id}', [App\Http\Controllers\MasterItemsControl
 
 
 Route::get('/master-items/update-random-data', [App\Http\Controllers\MasterItemsController::class, 'updateRandomData']);
+
+Route::get('/patients', [App\Http\Controllers\PatientsController::class, 'index']);
+Route::get('/patients/create', [App\Http\Controllers\PatientsController::class, 'create']);
+
+
+Route::get('/sales', [App\Http\Controllers\SalesController::class, 'index']);
+Route::get('/sales/form/{method}/{id?}', [App\Http\Controllers\SalesController::class, 'formView']);
